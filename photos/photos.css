@@ -1,0 +1,396 @@
+/* Photos tab: sets of photos under the same name and thin bar as the homepage,
+   and a full-screen viewer. The column width (set on body in styles.css) is
+   mirrored in tools/photos.py (PAGE_GUTTER, COLUMN), which tells the browser
+   how big each photo is drawn. */
+
+html[data-tab="photos"] {
+    --gap: 8px;
+}
+
+/* The page uses the homepage's column, so the name, tagline and tabs sit in
+   the same place on both and the photos line up with them on both sides. */
+
+body.photos-page #maincontent {
+    padding: 0 0 72px;
+}
+
+
+.photos-page > .tabs {
+    margin-bottom: 8px;
+}
+
+/* Set numbers at the right end of the bar; each jumps to its set. When there
+   is no room for them beside the tabs they drop out of the bar entirely (see
+   .tabs in styles.css). */
+.tabs .pages {
+    display: flex;
+    margin-left: auto;
+}
+
+.tabs .pages a {
+    justify-content: center;
+    min-width: 22px;
+    padding: 0;
+    letter-spacing: 0;
+}
+
+/* The set in view, kept up to date by photos.js. */
+.tabs .pages a[aria-current] {
+    background: var(--accent);
+    color: #fff;
+}
+
+.photo-empty {
+    color: var(--text-dim);
+}
+
+/* A set: one line saying where, when and on what, then its photos. The line
+   stays under the tab bar while its photos scroll past. */
+
+.set {
+    margin-top: 44px;
+    scroll-margin-top: var(--bar); /* a set number in the bar lands it just below the bar */
+}
+
+.set:first-of-type {
+    margin-top: 0;
+}
+
+.set-head {
+    position: sticky;
+    top: var(--bar);
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    padding: 8px 0;
+    background: var(--bg);
+}
+
+.set-head h2 {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text);
+}
+
+.set-head p {
+    margin: 0 0 0 auto;
+    font-size: 0.9em;
+    text-align: right;
+    color: var(--text-dim);
+}
+
+/* The column is never wider than lets a single 3:2 photo fit the window's
+   height, so full rows always line up on the right. */
+.set-rows {
+    --tallest: 82vh;
+    display: grid;
+    gap: var(--gap);
+    max-width: calc(var(--tallest) * 1.5);
+}
+
+/* Photos in a row share its width in proportion to their shapes, which makes
+   them all the same height. A row that would stand taller than the window
+   (an upright on its own, say) is narrowed instead; a single 4:3 just fits. */
+
+.photo-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    max-width: calc(var(--sum) * 94vh + (var(--n) - 1) * var(--gap));
+}
+
+.photo {
+    flex: var(--ar) 1 0px;
+    min-width: 0;
+    aspect-ratio: var(--ar);
+    display: block;
+    overflow: hidden;
+    background: var(--tone, #1a1a1a);
+    cursor: zoom-in;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.6s ease;
+}
+
+/* Set by photos.js on thumbnails that have not arrived yet. */
+.photo img.pending {
+    opacity: 0;
+}
+
+.photo:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* On a phone every photo gets the full width, except a pair of uprights, and
+   only the tab bar stays put. */
+@media (max-width: 640px) {
+    html[data-tab="photos"] {
+        --gap: 6px;
+    }
+
+    .set-head {
+        position: static;
+    }
+
+    .photo-row:not(.photo-pair) {
+        flex-direction: column;
+        max-width: none;
+    }
+
+    .photo-row:not(.photo-pair) .photo {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* Viewer: the photo, and under it a strip with its histogram and details.
+   photos.js sizes the photo (--w, --h) to fit the window above the strip, and
+   sets the strip's width (--strip). */
+
+.viewer {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 14px 14px 16px;
+    border: 0;
+    background: #0a0a0a;
+    color: var(--text);
+    opacity: 0;
+    transition: opacity 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+.viewer[open] {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+}
+
+@starting-style {
+    .viewer[open] {
+        opacity: 0;
+    }
+}
+
+.viewer::backdrop {
+    background: none;
+}
+
+/* Opening it puts the keyboard on the viewer itself, which needs no ring. */
+.viewer:focus {
+    outline: none;
+}
+
+.viewer [hidden] {
+    display: none;
+}
+
+/* The photo is centred in the space above the strip; the strip sits at the
+   bottom and does not move from one photo to the next. */
+.viewer-frame {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    row-gap: 12px;
+    width: 100%;
+    height: 100%;
+}
+
+.viewer-stage {
+    display: grid;
+    place-items: center;
+}
+
+/* The thumbnail shows through as a background until the full file arrives. */
+.viewer-img {
+    display: block;
+    width: var(--w);
+    height: var(--h);
+    object-fit: contain;
+    background-size: cover;
+    background-position: center;
+    animation: viewer-in 0.25s ease;
+}
+
+@keyframes viewer-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* The strip is as wide as a 3:2 landscape photo is drawn (--strip, set by
+   photos.js), so it shares that photo's left and right edges, and it keeps
+   that width for every photo. */
+.viewer-strip {
+    container-type: inline-size;
+    width: max(var(--strip), min(100vw - 28px, 880px));
+}
+
+/* Histogram on the left, two rows tall; beside it the exposure on the top
+   row, and what, where and when on the bottom row. The four columns keep
+   fixed proportions, so they line up between the rows, fill the strip to the
+   photo's right edge, and hold each value in the same place from one photo
+   to the next. */
+.viewer-data {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1.7fr) minmax(0, 1.4fr);
+    gap: 9px 28px;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The box is exactly as tall as the two rows beside it; the graph fills it. */
+.viewer-hist {
+    grid-row: span 2;
+    position: relative;
+    border: 1px solid var(--border-bright);
+    /* faint lines mark fifths of the range, as on a camera */
+    background: repeating-linear-gradient(to right,
+        transparent 0, transparent calc(20% - 1px),
+        rgb(255 255 255 / 0.13) calc(20% - 1px), rgb(255 255 255 / 0.13) 20%);
+}
+
+.viewer-hist svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #d6d6d6;
+}
+
+.viewer-data dt {
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 13px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.viewer-data dd {
+    margin: 0;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text);
+}
+
+.viewer-data dd span,
+.viewer-data dd.none {
+    font-weight: 400;
+    color: var(--text-dim);
+}
+
+/* A strip too narrow for that (a phone): histogram across the top, then the
+   exposure in four columns and the rest in two. */
+@container (max-width: 699px) {
+    .viewer-data {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: 14px;
+    }
+
+    .viewer-hist {
+        grid-row: auto;
+        grid-column: 1 / -1;
+        height: 44px;
+    }
+
+    /* after the histogram and the four exposure values */
+    .viewer-data > :nth-child(n + 6) {
+        grid-column: span 2;
+    }
+}
+
+/* Which photo this is, top left, across from the close button. */
+.viewer-count {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    margin: 0;
+    font-size: 0.85em;
+    line-height: 52px;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.viewer button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-dim);
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.viewer button:hover {
+    color: #fff;
+}
+
+.viewer button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+
+.viewer-close {
+    top: 0;
+    right: 0;
+    width: 52px;
+    height: 52px;
+    font-size: 28px;
+}
+
+.viewer-prev,
+.viewer-next {
+    top: 50%;
+    width: 64px;
+    height: 120px;
+    margin-top: -60px;
+    font-size: 40px;
+}
+
+.viewer-prev {
+    left: 0;
+}
+
+.viewer-next {
+    right: 0;
+}
+
+/* Touch screens swipe between photos instead. */
+@media (pointer: coarse) {
+    .viewer-prev,
+    .viewer-next {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo img,
+    .viewer {
+        transition: none;
+    }
+
+    .viewer-img {
+        animation: none;
+    }
+}

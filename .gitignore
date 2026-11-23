@@ -1,2 +1,22 @@
 .claude/
 .DS_Store
+
+# LaTeX build files (resume.pdf itself is tracked)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+
+# Local scratch
+output/
+tmp/
+
+# Full-resolution photo exports; tools/photos.py publishes web-sized copies from them
+photos-src/
+
+# Web-sized photo copies: built locally, served from Cloudflare R2 (photos.markjouh.com)
+photos/img/
+
+# Cloudflare command-line tool cache
+.wrangler/

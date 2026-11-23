@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Mark Zhou&#x27;s blog</title>
+  <link href="https://markjouh.com/blog/"/>
+  <link rel="self" href="https://markjouh.com/blog/feed.xml"/>
+  <id>https://markjouh.com/blog/</id>
+  <updated>2026-04-22T16:51:00Z</updated>
+  <author><name>Mark Zhou</name></author>
+  <entry>
+    <title>Reflection on CMIMC Programming</title>
+    <link href="https://markjouh.com/blog/reflection-on-cmimc-programming/"/>
+    <id>https://markjouh.com/blog/reflection-on-cmimc-programming/</id>
+    <published>2026-04-22T16:51:00Z</published>
+    <updated>2026-04-22T16:51:00Z</updated>
+    <content type="html">&lt;p&gt;This past weekend, I competed in CMIMC Programming 2026. It&#x27;s a programming contest hosted by a club at Carnegie Mellon University. You can read more about it &lt;a href=&quot;https://cmimc.math.cmu.edu/programming/format&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Our team, Magnolia, took 1st place among the combined HS + undergraduate contestant pool.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The overall final leaderboard, with Magnolia in first place out of twenty teams.&quot; src=&quot;https://markjouh.com/blog/img/cmimc-leaderboard.webp&quot; width=&quot;1200&quot; height=&quot;834&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;This was my 3rd and final year participating, placing 2nd in 2024, then 1st in both 2025 and 2026. I&#x27;ve been reflecting on how much LLMs have changed things across those 3 years.&lt;/p&gt;
+&lt;p&gt;Back in 2024, the most advanced model available is GPT-4. It genuinely feels like a lifetime ago. I nervously read up on simulated annealing and other optimization algorithms the day before the contest in a last minute scramble, and cobble together a quite frankly doomed idea on Friday night before submissions open.&lt;sup id=&quot;fnref:1&quot;&gt;&lt;a class=&quot;footnote-ref&quot; href=&quot;#fn:1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt; My ability to rapidly implement and iterate from competitive programming is my greatest asset, and every gain on the leaderboard feels tangible and satisfying.&lt;/p&gt;
+&lt;p&gt;It isn&#x27;t quite true that AI has no part in my performance, though. That year, the contest spills past the weekend and into the whole following week. I use ChatGPT to help me get through schoolwork as I grind the &lt;em&gt;Don&#x27;t Connect 5&lt;/em&gt; problem non-stop, including during all my classes. Good times.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;AI helps clear space for me to compete.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Fast forward to 2025, and I&#x27;m running o4-mini, still in the chat interface. Notably, I start to write almost all my code using AI; but the models still don&#x27;t feel smart enough to provide meaningful ideas, and without reliable agentic abilities I&#x27;m still doing a lot of hands-on work.&lt;/p&gt;
+&lt;p&gt;For &lt;em&gt;Color War&lt;/em&gt;, I simplify the problem to a Voronoi game and come up with a playing strategy and algorithm. I get ChatGPT to write it, with optimized NumPy operations for faster move evaluation. Implementation is a manual loop: I run benchmarks, paste the timings back into the chat, point at bottlenecks, try the next optimization, and repeat. It&#x27;s a big departure from the year prior, but I&#x27;d still say I&#x27;m solving most of what&#x27;s &quot;meaningful&quot;.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;AI does the grunt work so I can do the actual thinking.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This year, in 2026, I&#x27;m running Opus 4.7 in Claude Code. Throughout the duration of the contest, I don&#x27;t manually intervene in the codebase at all. All coding, debugging, benchmarking, testing, and experimentation is done through the agent. Having outsourced virtually all of the technical work, my contribution consists of directing the research direction and offering a handful of impactful abstract ideas.&lt;/p&gt;
+&lt;p&gt;For &lt;em&gt;Pic&lt;/em&gt;, most of my contribution boils down to maybe 2 hours or so of actual thinking. From the visualizer, it seems like there&#x27;s enough information from the incomplete image to reconstruct it with reasonable accuracy. Maybe that&#x27;s useful? After some discussion and reasoning through the game theory with a teammate, we conclude that it&#x27;s only slightly suboptimal at worst, or genuinely beneficial at best, to have our bot not cooperate with other teams at all.&lt;/p&gt;
+&lt;p&gt;So I binary search for the max file size by submitting junk to the judge, tell Claude to start training a CNN denoiser ~1024 kB in size... and just turn off my brain for the rest of the contest. Each detail of the model architecture, training regime, processing pipeline, and everything else constituting our final submission is done completely hands-off by AI in an hours-long research loop.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;A Claude Code session log working through successive versions of a small CNN denoiser, reporting lower error each time while staying under the file size limit.&quot; src=&quot;https://markjouh.com/blog/img/cmimc-claude-code.webp&quot; width=&quot;1200&quot; height=&quot;1139&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;As my submission pulls away at a far 1st place on the leaderboard, I feel uneasy. How much of that standing is thanks to some increasingly nebulous skill, and how much is due to my honestly quite high token spend on a frontier model? I&#x27;m not sure.&lt;/p&gt;
+&lt;p&gt;For &lt;em&gt;Lemon Tycoon&lt;/em&gt;, it&#x27;s so much worse. We start out on the straight and narrow, spending hours whiteboarding strategies, reasoning about the shape of the equilibrium, if there is one, and developing something like a theory of the game: a set of meta-invariant principles that should hold up no matter who we&#x27;re playing. Naturally, we use Claude Code to implement our bot ideas, an arena with Glicko-2, etc.&lt;/p&gt;
+&lt;p&gt;At some point during Saturday evening, we start using AI to cross-breed strategies in an AlphaEvolve-esque way. The outputs quickly devolve into hundreds of lines of baroque slop... but they&#x27;re topping our evals. I try to stay on top of what they&#x27;re doing, but soon give up. We just let it run, grab a few diverse solutions among the top, and just submit them all to see how they do in the meta.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;A Discord message of mine reading &amp;quot;our final submission, 1st on all inclusive t20 lb, absolute clusterfuck&amp;quot;, above the submission&#x27;s long machine-written docstring. A reply below reads &amp;quot;32 kilobytes ???&amp;quot;&quot; src=&quot;https://markjouh.com/blog/img/cmimc-discord.webp&quot; width=&quot;1200&quot; height=&quot;1230&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;My post-hoc reasoning for this strategy is that we evolved a Pareto frontier of solutions of sorts. Also, maybe our seed of genuine ideas and thinking from the beginning enabled us to achieve good results from this process later on? Honestly, though, no matter how you slice it, it just doesn&#x27;t feel right to end up in 1st with a submission none of us even understand.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;We’re on top, so I must be contributing something meaningful, right?&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;hr&gt;
+&lt;p&gt;Thank you to the CMIMC organizers. The problems were creative, the contest ran smoothly, and the whole thing is clearly a labor of love. These 3 years have been a lot of fun.&lt;/p&gt;
+&lt;div class=&quot;footnote&quot;&gt;
+&lt;hr&gt;
+&lt;ol&gt;
+&lt;li id=&quot;fn:1&quot;&gt;
+&lt;p&gt;Not really important to the narrative, just some nostalgia for being new.&amp;#160;&lt;a class=&quot;footnote-backref&quot; href=&quot;#fnref:1&quot; title=&quot;Jump back to footnote 1 in the text&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</content>
+  </entry>
+  <entry>
+    <title>Notes on contrastive learning</title>
+    <link href="https://markjouh.com/blog/notes-on-contrastive-learning/"/>
+    <id>https://markjouh.com/blog/notes-on-contrastive-learning/</id>
+    <published>2026-04-17T16:49:00Z</published>
+    <updated>2026-04-17T16:49:00Z</updated>
+    <content type="html">&lt;p&gt;Let’s think about contrastive learning in the context of learning image embeddings. The goal is for similar images to be closer together in the embedding space, and more dissimilar images to be further apart.&lt;/p&gt;
+&lt;p&gt;To make sure the embedder makes use of all the dimensionality of the embedding space and to prevent degenerate solutions like mapping everything to the same point, we push random pairs of images away from each other. We now have a spread out cloud of points, but their positions aren’t meaningful; this may as well be a hash function.&lt;/p&gt;
+&lt;p&gt;Consider taking some image, and creating a slightly rotated copy. It’s clear that this image should ideally embed very closely to the original, but as things stand it may end up very far away. We can solve this specific problem by pulling images and their augmented versions closer together.&lt;/p&gt;
+&lt;p&gt;These two operations are actually all there is to contrastive learning. But so far, this sounds to me like a glorified perceptual hash. Why does pulling images and their augmented versions together produce global structure?&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;A cube built from small coloured blocks, one per sampled RGB value, shading smoothly from each colour to its neighbours.&quot; src=&quot;https://markjouh.com/blog/img/rgb-cube.gif&quot; width=&quot;352&quot; height=&quot;340&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Let’s think about what the whole process might look like for single RGB values. We can represent the pulling of each color closer to slight variations of itself (neighbors on this color cube) as drawing an edge between two vertices in a graph. In this example, it’s clear that the shortest path distance between two colors will be roughly proportional to their visual difference.&lt;/p&gt;
+&lt;p&gt;Likewise for images, we can say that more similar samples are fewer local augmentations away from each other than vastly different ones. Unlike in the RGB example, we’re not enumerating every possible image, so the idea of a fully connected discrete graph doesn’t exactly apply. With that said, when we have many images, especially relative to our number of embedding dimensions, the augmentation distributions of images may start to overlap and form chains analogous to the prior example.&lt;/p&gt;
+&lt;p&gt;Also: such embeddings are commonly used for the task of semantic similarity, but nothing we’ve done thus far seems to strongly support the “semantic” part. It turns out that this isn’t something inherent to the contrastive learning algorithm. This makes sense; it feels unlikely that such a complex and subjective metric would spontaneously emerge.&lt;/p&gt;
+&lt;p&gt;The model’s notion of similarity is prescribed by the set of augmentations used during training. If we trained it with “change the color of n pixels”, we might get a embedder that approximates hamming distance. A model that can do semantic similarity is the result of a carefully chosen set of augmentations that destroys as much of the visual match as possible while still depicting “the same thing”.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>First blog post, and why I value writing myself as a certified sloperator</title>
+    <link href="https://markjouh.com/blog/first-blog-post-and-why-i-value-writing-myself-as-a-certified-sloperator/"/>
+    <id>https://markjouh.com/blog/first-blog-post-and-why-i-value-writing-myself-as-a-certified-sloperator/</id>
+    <published>2025-12-23T22:37:00Z</published>
+    <updated>2025-12-23T22:37:00Z</updated>
+    <content type="html">&lt;p&gt;&lt;img alt=&quot;A Mastodon post by Colin M reading: No, you&#x27;re not a &amp;quot;prompt engineer&amp;quot;, you&#x27;re a sloperator.&quot; src=&quot;https://markjouh.com/blog/img/sloperator.webp&quot; width=&quot;1079&quot; height=&quot;503&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;/p&gt;
+&lt;p&gt;I&#x27;ve been interested in getting better at writing lately and starting a blog, even and perhaps especially in an age when AI can churn out this content effortlessly. I use Claude to write up my school and work emails, pair program with me, revise my college app essays and more, but at the end of the day you can&#x27;t delegate away your own thoughts, opinions, wants or self.&lt;/p&gt;
+&lt;p&gt;I hold a bunch of vibes-based and often poorly thought out ideas in my mind, and writing about them forces me to interrogate and flesh them out more. That mental friction can be really productive, and is more than just an inconvenience.&lt;sup id=&quot;fnref:1&quot;&gt;&lt;a class=&quot;footnote-ref&quot; href=&quot;#fn:1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;Also, even from a purely instrumental standpoint, even if we have AGI someday, you’re not going to be able to solve problems that you can’t even define or articulate, right?&lt;/p&gt;
+&lt;div class=&quot;footnote&quot;&gt;
+&lt;hr&gt;
+&lt;ol&gt;
+&lt;li id=&quot;fn:1&quot;&gt;
+&lt;p&gt;You could argue this against most any application of generative AI, but I think this varies a lot based on the task and your relationship with it. The time I save asking Claude Code to write boilerplate code for me is definitely more valuable to me than the marginal amount of programming experience I’d otherwise gain.&amp;#160;&lt;a class=&quot;footnote-backref&quot; href=&quot;#fnref:1&quot; title=&quot;Jump back to footnote 1 in the text&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</content>
+  </entry>
+</feed>

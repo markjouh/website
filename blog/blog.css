@@ -1,0 +1,211 @@
+/* Blog tab: the list of posts, and a post. */
+
+/* The list: title on the left, date on the right, a grey box under the
+   pointer, like the links on the homepage. */
+
+.posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+}
+
+.posts a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.posts a:hover {
+    background: var(--hover);
+    box-shadow: -8px 0 0 var(--hover), 8px 0 0 var(--hover);
+}
+
+.post-title {
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.posts time {
+    margin-left: auto;
+    font-size: 0.85em;
+    white-space: nowrap;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.posts-empty {
+    color: var(--text-dim);
+}
+
+.posts-foot {
+    margin: 14px 2px 0;
+    font-size: 0.85em;
+    color: var(--text-dim);
+}
+
+/* A post. Text and pictures both use the whole column, so everything lines
+   up with the bar; the text is set a size larger than the rest of the site to
+   keep the lines a readable length. */
+
+.post-head {
+    padding-top: 8px;
+}
+
+.post-head h1 {
+    margin: 0 0 6px;
+    font-size: 1.5em;
+    line-height: 1.25;
+}
+
+.post-date {
+    margin: 0 0 26px;
+    font-size: 0.9em;
+    color: var(--text-dim);
+}
+
+.post-body {
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.post-body p {
+    margin: 0 0 1.1em;
+}
+
+.post-body :is(h2, h3, h4) {
+    margin: 1.9em 0 0.5em;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: #fff;
+}
+
+.post-body h2 {
+    font-size: 1.25em;
+}
+
+.post-body h3 {
+    font-size: 1.08em;
+}
+
+.post-body h4 {
+    font-size: 1em;
+}
+
+.post-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.6em 0;
+}
+
+.post-body blockquote {
+    margin: 1.5em 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--border-bright);
+    color: var(--text-dim);
+}
+
+.post-body blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.post-body hr {
+    margin: 2.2em 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+.post-body :is(ul, ol) {
+    margin: 0 0 1.1em;
+    padding-left: 1.4em;
+}
+
+.post-body li {
+    margin-bottom: 0.3em;
+}
+
+.post-body :is(code, pre) {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+}
+
+.post-body :not(pre) > code {
+    padding: 0.1em 0.35em;
+    background: var(--hover);
+}
+
+.post-body pre {
+    margin: 1.5em 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    background: var(--hover);
+    line-height: 1.5;
+}
+
+.post-body table {
+    margin: 1.5em 0;
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+
+.post-body :is(th, td) {
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+/* Footnotes: the number in the text, and the notes at the end. Following
+   one lands it clear of the tab bar. */
+
+.post-body [id] {
+    scroll-margin-top: calc(var(--bar) + 14px);
+}
+
+.post-body sup {
+    font-size: 0.75em;
+    line-height: 0;
+}
+
+.post-body .footnote-ref {
+    padding: 0 2px;
+    text-decoration: none;
+    color: var(--text-dim);
+}
+
+.post-body .footnote-ref:hover {
+    color: var(--text);
+}
+
+.post-body .footnote {
+    margin-top: 2.4em;
+    font-size: 0.9em;
+    color: var(--text-dim);
+}
+
+.post-body .footnote hr {
+    margin: 0 0 1.2em;
+}
+
+.post-body .footnote-backref {
+    margin-left: 4px;
+    text-decoration: none;
+}
+
+.post-foot {
+    margin: 44px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9em;
+}
+
+.post-foot a::before {
+    content: "\2190\00a0";
+    color: var(--text-dim);
+}

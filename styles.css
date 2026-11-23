@@ -4,6 +4,30 @@
     --border-bright: #404040;
     --text: #ededed;
     --text-dim: #8a8a8a;
+    --hover: #1e1e1e;
+
+    /* One colour per tab, after a camera menu. */
+    --about: #d2372c;
+    --photos: #2a6fdb;
+    --blog: #2f8f3f;
+    --accent: var(--about);
+
+    --bar: 22px; /* height of the tab bar, which stays at the top while scrolling */
+}
+
+/* On touch screens and narrow windows the bar is taller, to be easier to tap. */
+@media (pointer: coarse), (max-width: 640px) {
+    :root {
+        --bar: 32px;
+    }
+}
+
+html[data-tab="photos"] {
+    --accent: var(--photos);
+}
+
+html[data-tab="blog"] {
+    --accent: var(--blog);
 }
 
 * {
@@ -12,6 +36,9 @@
 
 html {
     background-color: var(--bg);
+    /* Keep room for the scrollbar on short pages too, so the column doesn't
+       shift sideways between a page that scrolls and one that doesn't. */
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -20,7 +47,7 @@ body {
     font-size: 15px;
     padding: 0 20px;
     margin: 0 auto;
-    max-width: 640px;
+    max-width: 720px; /* a 680px column plus the padding */
     background-color: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
@@ -42,6 +69,122 @@ h1 {
     font-size: 0.95em;
     color: var(--text-dim);
     margin: 0 0 14px;
+}
+
+/* Tab bar: a thin strip under the name. The open tab is filled with its
+   colour and a hairline of that colour runs under the strip.
+
+   The bar is exactly one line tall and hides what spills out of it, so
+   anything that doesn't fit beside the tabs (the set numbers on the Photos
+   page, on a narrow screen) wraps to a second line and out of sight rather
+   than pushing the page sideways. The tabs themselves are one group, so they
+   never wrap away: on an extremely narrow screen they squeeze instead. */
+
+.tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: var(--bar);
+    margin: 0 0 18px;
+    overflow: hidden;
+    background: var(--bg);
+    border-bottom: 1px solid var(--accent);
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tab-links {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.tabs a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    height: calc(var(--bar) - 1px); /* the bar, less its hairline */
+    padding: 0 10px;
+    overflow: hidden;
+    color: var(--text-dim);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tabs a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -2px; /* inside the tab, since the bar clips what is outside it */
+}
+
+/* Where the bar is taller (see --bar above) its labels are a touch larger too. */
+@media (pointer: coarse), (max-width: 640px) {
+    .tabs {
+        font-size: 0.77em;
+    }
+}
+
+.tabs a:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.tabs .tab-about[aria-current] {
+    background: var(--about);
+    color: #fff;
+}
+
+.tabs .tab-photos[aria-current] {
+    background: var(--photos);
+    color: #fff;
+}
+
+.tabs .tab-blog[aria-current] {
+    background: var(--blog);
+    color: #fff;
+}
+
+.tabs i {
+    font-size: 0.95em;
+}
+
+/* Photos and Blog pages repeat the homepage's name and tagline above the bar,
+   in the same place, with the page's own content after it. The bar sits
+   outside this header so it can stay put for the whole page. */
+
+.site-head {
+    padding-top: 44px;
+}
+
+.tabs + #maincontent {
+    padding-top: 0;
+}
+
+.site-name {
+    margin: 0 0 2px;
+    font-size: 1.75em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.site-name a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .bio {
@@ -68,8 +211,10 @@ p.bio:last-of-type {
     text-decoration: none;
 }
 
+/* A grey box under the pointer, a little wider than the row. */
 .links a:hover {
-    border-bottom-color: var(--border-bright);
+    background: var(--hover);
+    box-shadow: -8px 0 0 var(--hover), 8px 0 0 var(--hover);
 }
 
 .links i,
