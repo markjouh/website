@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0c">
+<title>Photos · Mark Zhou</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://photos.markjouh.com">
+<!--
+  A standalone gallery: one photo per screen, scrolled or swiped through.
+  It is not part of the main site (no tab bar, no shared stylesheet) and
+  builds itself from /photos/photos.json, so it always shows the current set
+  in the same order as the Photos tab. Nothing to regenerate.
+-->
+<style>
+    html, body {
+        margin: 0;
+        height: 100%;
+        background: #0c0c0c;
+        overflow: hidden;
+    }
+
+    /* The one scroller. Each photo is a full-height stop. */
+    main {
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: scroll;
+        scroll-snap-type: y mandatory;
+        overscroll-behavior: none;
+        scrollbar-width: none;
+        outline: none;
+    }
+    main::-webkit-scrollbar { display: none; }
+
+    section {
+        height: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        opacity: 0;
+        transition: opacity .5s ease;
+        -webkit-user-drag: none;
+        user-select: none;
+    }
+    img.in { opacity: 1; }
+
+    /* Place, month and position, in the bottom corners. */
+    footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+        font: 11px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        letter-spacing: .04em;
+        color: rgba(255, 255, 255, .72);
+        text-shadow: 0 0 6px rgba(0, 0, 0, .7), 0 0 1px rgba(0, 0, 0, .9);
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+    #where { overflow: hidden; text-overflow: ellipsis; }
+
+    @media (prefers-reduced-motion: reduce) {
+        img { transition: none; }
+    }
+</style>
+</head>
+<body>
+<main tabindex="0"></main>
+<footer><span id="where"></span><span id="count"></span></footer>
+<noscript><p style="color:#999;font:13px sans-serif;padding:16px">This page needs JavaScript. The photos are also at <a style="color:inherit" href="/photos/">/photos/</a>.</p></noscript>
+<script>
+(async () => {
+    const IMAGES = "https://photos.markjouh.com";
+    const main = document.querySelector("main");
+    const where = document.getElementById("where");
+    const count = document.getElementById("count");
+
+    const data = await (await fetch("/photos/photos.json")).json();
+    const month = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" });
+
+    // Same order as the Photos tab: set by set, row by row.
+    const slides = [];
+    for (const set of data.sets)
+        for (const slug of set.rows.flat())
+            if (data.photos[slug]) slides.push({ slug, p: data.photos[slug], place: set.place || "" });
+
+    const url = (slug, p, size, ext) =>
+        `${IMAGES}/${slug}-${size}.${ext}` + (p.v ? `?v=${p.v}` : "");
+    const srcset = (slug, p, ext) => {
+        const long = Math.max(p.w, p.h);
+        // Renditions are sized by their long edge; srcset wants widths.
+        return p[ext].map(s => `${url(slug, p, s, ext)} ${Math.round(s * p.w / long)}w`).join(", ");
+    };
+
+    slides.forEach(({ slug, p }, i) => {
+        const section = document.createElement("section");
+        const picture = document.createElement("picture");
+        // The photo is fitted inside the screen, so its width is the smaller
+        // of the screen's width and the screen's height times its shape.
+        const sizes = `min(100vw, ${(100 * p.w / p.h).toFixed(1)}vh)`;
+        const avif = document.createElement("source");
+        avif.type = "image/avif";
+        avif.srcset = srcset(slug, p, "avif");
+        avif.sizes = sizes;
+        const img = document.createElement("img");
+        img.alt = p.alt || "";
+        img.width = p.w;
+        img.height = p.h;
+        img.decoding = "async";
+        if (i > 1) img.loading = "lazy";
+        img.addEventListener("load", () => img.classList.add("in"));
+        img.sizes = sizes;
+        img.srcset = srcset(slug, p, "jpg");
+        img.src = url(slug, p, p.jpg[p.jpg.length - 1], "jpg");
+        picture.append(avif, img);
+        section.append(picture);
+        main.append(section);
+        if (img.complete) img.classList.add("in");
+    });
+
+    const sections = [...main.children];
+    let current = -1;
+    const show = i => {
+        if (i === current) return;
+        current = i;
+        const { p, place } = slides[i];
+        where.textContent = [place, month.format(new Date(p.date))].filter(Boolean).join(" · ");
+        count.textContent = `${i + 1} / ${slides.length}`;
+    };
+    const nearest = () => Math.round(main.scrollTop / main.clientHeight);
+    main.addEventListener("scroll", () => show(Math.min(slides.length - 1, Math.max(0, nearest()))), { passive: true });
+    show(0);
+
+    const go = d => {
+        const i = Math.min(slides.length - 1, Math.max(0, nearest() + d));
+        sections[i].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    addEventListener("keydown", e => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const k = e.key;
+        if (["ArrowDown", "ArrowRight", "PageDown", " ", "j"].includes(k)) { e.preventDefault(); go(e.shiftKey && k === " " ? -1 : 1); }
+        else if (["ArrowUp", "ArrowLeft", "PageUp", "k"].includes(k)) { e.preventDefault(); go(-1); }
+        else if (k === "Home") { e.preventDefault(); go(-slides.length); }
+        else if (k === "End") { e.preventDefault(); go(slides.length); }
+        else if (k === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+    });
+    main.focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>
