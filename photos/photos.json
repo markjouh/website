@@ -3,21 +3,13 @@
     {
       "place": "Madison, Wisconsin",
       "rows": [
-        ["img-5976", "img-5929"],
+        ["img-5929"],
+        ["img-5976", "d51a6534"],
+        ["d51a6146"],
+        ["d51a6584"],
+        ["d51a6610"],
         ["img-5838"],
         ["img-5921"]
-      ]
-    },
-    {
-      "place": "Chicago, Illinois",
-      "rows": [
-        ["img-5054"]
-      ]
-    },
-    {
-      "place": "",
-      "rows": [
-        ["dscf1475"]
       ]
     },
     {
@@ -35,7 +27,7 @@
     {
       "place": "Philadelphia, Pennsylvania",
       "rows": [
-        ["dscf0149"],
+        ["dscf1421"],
         ["dscf0168"]
       ]
     },
@@ -135,28 +127,6 @@
         "focal": "28mm"
       },
       "hosted": ["img-5838-480.avif", "img-5838-960.avif", "img-5838-1600.avif", "img-5838-2400.avif", "img-5838-480.jpg", "img-5838-960.jpg", "img-5838-1600.jpg"]
-    },
-    "img-5054": {
-      "source": "IMG_5054.jpeg",
-      "avif": [480, 960, 1600, 2400],
-      "jpg": [480, 960, 1600],
-      "date": "2026-10-03T18:54:48",
-      "camera": "iPhone 17 Pro",
-      "lens": "iPhone 17 Pro back triple camera 6.765mm f/1.78",
-      "title": "",
-      "alt": "Glass towers with lit windows rising into a dusk sky, seen from street level.",
-      "w": 5712,
-      "h": 4284,
-      "place": "",
-      "tone": "#394451",
-      "hist": [98, 79, 89, 100, 89, 76, 60, 51, 42, 39, 38, 35, 31, 29, 26, 23, 19, 15, 12, 11, 10, 9, 46, 73, 59, 49, 44, 38, 41, 41, 43, 46, 47, 38, 32, 26, 21, 16, 14, 9, 7, 5, 4, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-      "exposure": {
-        "shutter": "1/30",
-        "aperture": "F1.8",
-        "iso": "1000",
-        "focal": "24mm"
-      },
-      "hosted": ["img-5054-480.avif", "img-5054-960.avif", "img-5054-1600.avif", "img-5054-2400.avif", "img-5054-480.jpg", "img-5054-960.jpg", "img-5054-1600.jpg"]
     },
     "dscf1134": {
       "source": "DSCF1134.jpeg",
@@ -268,28 +238,6 @@
       },
       "hosted": ["dscf0168-480.avif", "dscf0168-960.avif", "dscf0168-1600.avif", "dscf0168-2400.avif", "dscf0168-480.jpg", "dscf0168-960.jpg", "dscf0168-1600.jpg"]
     },
-    "dscf0149": {
-      "source": "DSCF0149.jpeg",
-      "avif": [480, 960, 1600, 2400],
-      "jpg": [480, 960, 1600],
-      "date": "2026-01-11T16:02:42",
-      "camera": "Fujifilm X100VI",
-      "lens": "",
-      "title": "",
-      "alt": "A downtown street between tall buildings, with a few pedestrians at the corner and a tower in the distance.",
-      "w": 7728,
-      "h": 5152,
-      "place": "",
-      "tone": "#6e7071",
-      "hist": [10, 24, 49, 64, 86, 100, 99, 99, 96, 92, 75, 63, 55, 52, 46, 48, 56, 64, 80, 94, 82, 75, 72, 66, 62, 51, 49, 44, 43, 42, 43, 46, 41, 36, 32, 33, 31, 33, 32, 32, 32, 34, 33, 33, 31, 33, 34, 34, 32, 38, 31, 25, 22, 22, 20, 19, 18, 18, 18, 19, 20, 20, 30, 100],
-      "exposure": {
-        "shutter": "1/110",
-        "aperture": "F2.5",
-        "iso": "125",
-        "focal": "23mm"
-      },
-      "hosted": ["dscf0149-480.avif", "dscf0149-960.avif", "dscf0149-1600.avif", "dscf0149-2400.avif", "dscf0149-480.jpg", "dscf0149-960.jpg", "dscf0149-1600.jpg"]
-    },
     "img-2179": {
       "source": "IMG_2179.jpeg",
       "avif": [480, 960, 1600, 2400],
@@ -321,18 +269,19 @@
       "lens": "iPhone 14 Pro back triple camera 6.86mm f/1.78",
       "title": "",
       "alt": "A glowing orange neon sign in Chinese characters on a glass-fronted restaurant at night.",
-      "w": 3024,
-      "h": 4032,
+      "w": 2246,
+      "h": 2994,
       "place": "Chengdu, China",
-      "tone": "#674024",
-      "hist": [0, 3, 21, 47, 67, 100, 99, 89, 83, 78, 81, 78, 57, 40, 31, 30, 34, 36, 33, 33, 31, 32, 31, 32, 31, 31, 30, 29, 26, 25, 24, 22, 21, 19, 18, 17, 15, 14, 14, 13, 13, 11, 8, 8, 7, 7, 7, 6, 6, 6, 5, 4, 4, 4, 4, 4, 5, 5, 5, 4, 2, 1, 0, 0],
       "exposure": {
         "shutter": "1/50",
         "aperture": "F1.8",
         "iso": "160",
         "focal": "24mm"
       },
-      "hosted": ["img-1667-480.avif", "img-1667-960.avif", "img-1667-1600.avif", "img-1667-2400.avif", "img-1667-480.jpg", "img-1667-960.jpg", "img-1667-1600.jpg"]
+      "hosted": ["img-1667-480.avif", "img-1667-960.avif", "img-1667-1600.avif", "img-1667-2400.avif", "img-1667-480.jpg", "img-1667-960.jpg", "img-1667-1600.jpg"],
+      "tone": "#794c26",
+      "hist": [0, 0, 1, 8, 41, 90, 75, 56, 62, 67, 79, 100, 72, 60, 39, 35, 44, 50, 50, 48, 46, 49, 49, 48, 48, 47, 47, 45, 42, 39, 36, 34, 31, 30, 26, 23, 20, 19, 19, 17, 16, 13, 10, 8, 8, 7, 7, 6, 6, 5, 6, 5, 5, 5, 5, 5, 6, 7, 8, 10, 12, 9, 2, 0],
+      "v": 2
     },
     "img-1595": {
       "source": "IMG_1595.jpeg",
@@ -444,27 +393,116 @@
       },
       "hosted": ["dscf1072-480.avif", "dscf1072-960.avif", "dscf1072-1600.avif", "dscf1072-2400.avif", "dscf1072-480.jpg", "dscf1072-960.jpg", "dscf1072-1600.jpg"]
     },
-    "dscf1475": {
-      "source": "DSCF1475.jpeg",
+    "d51a6146": {
+      "source": "D51A6146.jpeg",
       "avif": [480, 960, 1600, 2400],
       "jpg": [480, 960, 1600],
-      "date": "2026-03-28T10:34:20",
+      "date": "2026-11-25T16:42:45",
+      "camera": "Canon EOS R5",
+      "lens": "RF28-70mm F2.8 IS STM",
+      "exposure": {
+        "shutter": "1/80",
+        "aperture": "F4.0",
+        "iso": "1600",
+        "focal": "45mm"
+      },
+      "title": "",
+      "alt": "A lit street lamp among yellow maple leaves at dusk.",
+      "place": "",
+      "w": 8192,
+      "h": 5464,
+      "hosted": ["d51a6146-480.avif", "d51a6146-960.avif", "d51a6146-1600.avif", "d51a6146-2400.avif", "d51a6146-480.jpg", "d51a6146-960.jpg", "d51a6146-1600.jpg"],
+      "tone": "#3d2d18",
+      "hist": [11, 52, 79, 100, 85, 83, 69, 56, 44, 37, 32, 27, 24, 20, 17, 14, 12, 11, 10, 8, 8, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 11]
+    },
+    "d51a6534": {
+      "source": "D51A6534.jpeg",
+      "avif": [480, 960, 1600, 2400],
+      "jpg": [480, 960, 1600],
+      "date": "2026-11-27T15:45:29",
+      "camera": "Canon EOS R5",
+      "lens": "RF28-70mm F2.8 IS STM",
+      "exposure": {
+        "shutter": "1/1250",
+        "aperture": "F2.8",
+        "iso": "100",
+        "focal": "51mm"
+      },
+      "title": "",
+      "alt": "A plane's contrail crossing a blue sky above a brick church with a cupola and a stone tower.",
+      "place": "",
+      "w": 4754,
+      "h": 7131,
+      "hosted": ["d51a6534-480.avif", "d51a6534-960.avif", "d51a6534-1600.avif", "d51a6534-2400.avif", "d51a6534-480.jpg", "d51a6534-960.jpg", "d51a6534-1600.jpg"],
+      "v": 2,
+      "tone": "#3d6586",
+      "hist": [9, 21, 22, 22, 22, 24, 26, 26, 22, 18, 17, 16, 11, 8, 7, 6, 35, 73, 100, 78, 70, 69, 64, 60, 54, 48, 46, 56, 51, 46, 32, 32, 33, 26, 21, 30, 26, 24, 21, 14, 12, 12, 16, 10, 9, 11, 6, 6, 5, 3, 4, 4, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+    },
+    "d51a6584": {
+      "source": "D51A6584.jpeg",
+      "avif": [480, 960, 1600, 2400],
+      "jpg": [480, 960, 1600],
+      "date": "2026-11-28T15:10:50",
+      "camera": "Canon EOS R5",
+      "lens": "RF28-70mm F2.8 IS STM",
+      "exposure": {
+        "shutter": "1/800",
+        "aperture": "F2.8",
+        "iso": "100",
+        "focal": "70mm"
+      },
+      "title": "",
+      "alt": "A lakefront path in low afternoon sun, people standing at the water's edge and two walking along a long pier over the lake toward a wooded far shore.",
+      "place": "",
+      "w": 8002,
+      "h": 3990,
+      "hosted": ["d51a6584-480.avif", "d51a6584-960.avif", "d51a6584-1600.avif", "d51a6584-2400.avif", "d51a6584-480.jpg", "d51a6584-960.jpg", "d51a6584-1600.jpg"],
+      "tone": "#a2a5ad",
+      "hist": [1, 2, 5, 6, 7, 7, 9, 10, 13, 16, 14, 14, 13, 12, 9, 8, 7, 6, 6, 7, 9, 13, 16, 20, 20, 23, 27, 24, 17, 11, 8, 7, 7, 8, 8, 10, 11, 12, 14, 17, 21, 23, 23, 24, 26, 29, 30, 30, 28, 26, 24, 20, 15, 10, 7, 8, 12, 22, 35, 44, 58, 100, 77, 3]
+    },
+    "d51a6610": {
+      "source": "D51A6610.jpeg",
+      "avif": [480, 960, 1600, 2400],
+      "jpg": [480, 960, 1600],
+      "date": "2026-11-30T13:01:23",
+      "camera": "Canon EOS R5",
+      "lens": "RF28-70mm F2.8 IS STM",
+      "exposure": {
+        "shutter": "1/1600",
+        "aperture": "F2.8",
+        "iso": "200",
+        "focal": "50mm"
+      },
+      "title": "",
+      "alt": "A crowd of students crossing a wide crosswalk in bright autumn sun, seen from the top of a flight of steps, long shadows stretching toward the camera.",
+      "place": "",
+      "w": 7208,
+      "h": 4808,
+      "hosted": ["d51a6610-480.avif", "d51a6610-960.avif", "d51a6610-1600.avif", "d51a6610-2400.avif", "d51a6610-480.jpg", "d51a6610-960.jpg", "d51a6610-1600.jpg"],
+      "tone": "#666467",
+      "hist": [5, 29, 88, 88, 68, 58, 56, 53, 53, 60, 64, 65, 67, 65, 60, 62, 64, 68, 80, 100, 91, 66, 51, 48, 43, 36, 33, 30, 29, 28, 26, 27, 25, 25, 24, 23, 21, 19, 19, 19, 18, 18, 17, 16, 16, 17, 19, 22, 20, 18, 16, 17, 18, 21, 28, 38, 44, 37, 31, 28, 28, 34, 28, 39]
+    },
+    "dscf1421": {
+      "source": "DSCF1421.jpeg",
+      "avif": [480, 960, 1600, 2400],
+      "jpg": [480, 960, 1600],
+      "date": "2026-03-14T13:21:02",
       "camera": "Fujifilm X100VI",
       "lens": "",
-      "title": "",
-      "alt": "Cherry blossoms on a branch against a bright blue sky.",
-      "place": "",
-      "w": 7728,
-      "h": 5152,
-      "tone": "#5d7592",
-      "hist": [0, 0, 1, 2, 4, 7, 7, 6, 6, 5, 5, 6, 7, 8, 11, 13, 17, 23, 45, 72, 86, 100, 79, 92, 95, 86, 86, 72, 68, 65, 60, 49, 41, 36, 32, 36, 30, 31, 34, 29, 25, 21, 20, 19, 18, 18, 20, 20, 19, 15, 12, 8, 6, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
       "exposure": {
-        "shutter": "1/1100",
+        "shutter": "1/500",
         "aperture": "F5.6",
-        "iso": "250",
+        "iso": "500",
         "focal": "23mm"
       },
-      "hosted": ["dscf1475-480.avif", "dscf1475-960.avif", "dscf1475-1600.avif", "dscf1475-2400.avif", "dscf1475-480.jpg", "dscf1475-960.jpg", "dscf1475-1600.jpg"]
+      "title": "",
+      "alt": "A busy Chinatown street on a sunny day, shop signs in English and Chinese on both sides and the ornate Chinatown gate in the distance.",
+      "place": "",
+      "w": 7567,
+      "h": 5044,
+      "hosted": ["dscf1421-480.avif", "dscf1421-960.avif", "dscf1421-1600.avif", "dscf1421-2400.avif", "dscf1421-480.jpg", "dscf1421-960.jpg", "dscf1421-1600.jpg"],
+      "tone": "#626062",
+      "hist": [8, 42, 100, 77, 73, 76, 72, 83, 93, 87, 80, 72, 72, 78, 66, 62, 58, 50, 44, 40, 36, 31, 29, 27, 28, 27, 28, 27, 26, 25, 23, 22, 20, 19, 18, 19, 20, 19, 20, 20, 18, 19, 17, 19, 18, 20, 21, 19, 18, 21, 24, 32, 36, 33, 39, 22, 19, 13, 11, 9, 9, 72, 71, 10]
     }
   }
 }

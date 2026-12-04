@@ -23,14 +23,19 @@ photos.json has two parts, both meant to be edited by hand:
             rest is rewritten from the file whenever it is in photos-src/.
 
   "sets"    the arrangement, top of the page first. A set is a group of
-            photos under one heading line: its "place", then the dates and
-            cameras worked out from the photos in it. Each set also gets a
+            photos under one heading line: its "place", then the dates
+            worked out from the photos in it. Each set also gets a
             number at the end of the tab bar. "rows" says which
             photos sit side by side, e.g. [["a"], ["b", "c"]] is one large
             photo above a pair.
 
 A newly added photo joins the set nearest to it in time (or starts a new one)
 as a row of its own, ready to be moved.
+
+Replacing a published photo (a new crop or edit exported under the same file
+name) keeps its entry and bumps its "v", which is added to its addresses as
+?v=2, ?v=3 and so on. Browsers and Cloudflare keep a file for a day, so
+without a new address they would go on showing the old picture.
 
 Needs exiftool on the PATH (brew install exiftool), and for uploads Node's
 npx plus a one-time `npx wrangler@4 login` to the Cloudflare account.
@@ -46,7 +51,6 @@ import re
 import shutil
 import subprocess
 import sys
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -324,15 +328,18 @@ def span(dates: list[datetime]) -> str:
 
 
 def label(st: dict, photos: dict) -> list[str]:
-    """A set's label: place (if it has one), when, and what it was shot on."""
-    slugs = members(st)
-    cameras = Counter(photos[s]["camera"] for s in slugs if photos[s].get("camera"))
-    lines = [st.get("place", ""), span([when(photos[s]) for s in slugs])]
-    return [line for line in lines if line] + [name for name, _ in cameras.most_common()]
+    """A set's label: place (if it has one) and when. The camera is left to the viewer."""
+    lines = [st.get("place", ""), span([when(photos[s]) for s in members(st)])]
+    return [line for line in lines if line]
+
+
+def url(slug: str, p: dict, size: int, ext: str) -> str:
+    """Where one rendition is served from. A replaced photo's address carries its version."""
+    return f"{IMAGES}/{slug}-{size}.{ext}" + (f"?v={p['v']}" if p.get("v") else "")
 
 
 def srcset(slug: str, p: dict, ext: str) -> str:
-    return ", ".join(f"{IMAGES}/{slug}-{s}.{ext} {scaled(p['w'], p['h'], s)[0]}w" for s in p[ext])
+    return ", ".join(f"{url(slug, p, s, ext)} {scaled(p['w'], p['h'], s)[0]}w" for s in p[ext])
 
 
 def drawn_width(share: float, stacks: bool) -> str:
@@ -375,7 +382,7 @@ def render(data: dict) -> str:
                 # A phone's "lens" is just the phone's name again; skip it.
                 lens = "" if camera and camera in p.get("lens", "") else p.get("lens", "")
                 sizes = drawn_width(ratio(slug) / total, stacks=len(row) > 1 and not pair)
-                add(3, f'<a class="photo" id="{e(slug)}" href="{IMAGES}/{e(slug)}-{p["jpg"][-1]}.jpg"'
+                add(3, f'<a class="photo" id="{e(slug)}" href="{e(url(slug, p, p["jpg"][-1], "jpg"))}"'
                        f' style="--ar:{ratio(slug):.4f};--tone:{tone(slug, p)}"'
                        f' data-w="{p["w"]}" data-h="{p["h"]}"'
                        f' data-avif="{e(srcset(slug, p, "avif"))}" data-jpg="{e(srcset(slug, p, "jpg"))}"'
@@ -387,7 +394,7 @@ def render(data: dict) -> str:
                        f' data-hist="{",".join(map(str, histogram(slug, p)))}">')
                 add(4, "<picture>")
                 add(5, f'<source type="image/avif" srcset="{e(srcset(slug, p, "avif"))}" sizes="{sizes}">')
-                add(5, f'<img src="{IMAGES}/{e(slug)}-{p["jpg"][0]}.jpg" srcset="{e(srcset(slug, p, "jpg"))}"'
+                add(5, f'<img src="{e(url(slug, p, p["jpg"][0], "jpg"))}" srcset="{e(srcset(slug, p, "jpg"))}"'
                        f' sizes="{sizes}" width="{tw}" height="{th}" alt="{e(alt)}"'
                        f' loading="lazy" decoding="async">')
                 add(4, "</picture>")
@@ -528,6 +535,9 @@ def add(force: bool) -> None:
         for stale in set(old) - set(files_of(slug, p)):
             stale.unlink(missing_ok=True)
         # Its files changed, so send them all again; sizes it no longer has are deleted there.
+        # If some were already out there, this is a replacement and needs a new address.
+        if p.get("hosted"):
+            p["v"] = p.get("v", 1) + 1
         current = {f.name for f in files_of(slug, p)}
         p["hosted"] = [name for name in p.get("hosted", []) if name not in current]
         kb = sum(f.stat().st_size for f in files_of(slug, p)) // 1024

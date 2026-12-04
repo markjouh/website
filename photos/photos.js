@@ -157,7 +157,7 @@
     function preload(i) {
         const a = links[i];
         if (!a) return;
-        const avif = /\.avif$/.test(links[current].querySelector('img').currentSrc);
+        const avif = /\.avif(\?|$)/.test(links[current].querySelector('img').currentSrc);
         const img = new Image();
         img.sizes = fit(a) + 'px';
         img.srcset = avif ? a.dataset.avif : a.dataset.jpg;
